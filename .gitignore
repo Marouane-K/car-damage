@@ -1,0 +1,70 @@
+# Dataset
+data1a/
+archive.zip
+processed_data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# TensorFlow/Keras
+*.h5
+*.hdf5
+# On garde les .keras pour le déploiement Streamlit Cloud
+# models/best_vehicle_damage_model.keras est NÉCESSAIRE pour le déploiement
+# Les autres modèles .keras peuvent être ignorés pour réduire la taille
+models/cnn_simple.keras
+models/mobilenetv2.keras
+models/resnet50.keras
+
+# Temporary files
+temp_upload.jpg
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results (optionnel: décommenter si vous ne voulez pas committer les graphiques)
+# results/*.png
+# results/*.csv
+# results/*.md
+
+# Debug files
+debug_model.py
