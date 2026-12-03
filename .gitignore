@@ -33,7 +33,8 @@ ENV/
 
 # Jupyter Notebook
 .ipynb_checkpoints
-*.ipynb
+# On garde le notebook d'expérimentation
+!notebooks/training_experiments.ipynb
 
 # TensorFlow/Keras
 *.h5
