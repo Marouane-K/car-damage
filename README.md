@@ -20,10 +20,10 @@ L'application inclut une visualisation Grad-CAM pour localiser visuellement les 
 Ce projet a été réalisé dans le cadre du module **Deep Learning** à l'**École Marocaine des Sciences de l'Ingénieur (EMSI)**.
 
 - **Marouane KRIR** - [@LinkedIn](https://linkedin.com/in/marouane-krir) | [@GitHub](https://github.com/Marouane-K)
-- **Hamza EL BAHJAOUI** - [@LinkedIn](https://linkedin.com/in/hamza-el-bahjaoui) | [@GitHub](https://github.com/hamza-elbahjaoui)
+- **Hamza EL BAHJAOUI** - [@LinkedIn](https://linkedin.com/in/hamza-el-bahjaoui) | [@GitHub](https://github.com/HamzaElbahjaoui)
 
 **Classe** : 5 DDSI 2 (Développement Digital et Systèmes d'Information)
-**Année** : 2024-2025
+**Année** : 2026-2027
 
 ## 🏗️ Architecture
 

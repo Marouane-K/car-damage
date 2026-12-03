@@ -18,85 +18,169 @@ from gradcam import generate_gradcam_visualization
 
 # Configuration
 st.set_page_config(
-    page_title="Détection de Dommages Véhicules",
+    page_title="CarGuard Vision",
     page_icon="🚗",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS pour un design moderne
+# Custom CSS pour un design automobile professionnel
 st.markdown("""
 <style>
+    /* Global styles */
+    .stApp {
+        background-color: #f8f9fa;
+    }
+    
+    /* Header styles */
     .main-header {
-        font-size: 2.5rem;
-        font-weight: bold;
-        color: #1e3a8a;
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: #1a1a2e;
         text-align: center;
-        margin-bottom: 2rem;
-        padding: 1rem;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    .sub-header {
-        font-size: 1.3rem;
-        color: #4b5563;
-        margin-bottom: 1rem;
-        text-align: center;
-    }
-    .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin-bottom: 0.5rem;
         padding: 1.5rem;
-        border-radius: 10px;
-        color: white;
+        border-bottom: 3px solid #e74c3c;
+        letter-spacing: -0.5px;
+    }
+    
+    .sub-header {
+        font-size: 1.2rem;
+        color: #6c757d;
+        margin-bottom: 2rem;
         text-align: center;
+        font-weight: 400;
     }
+    
+    /* Card styles */
+    .metric-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        color: #1a1a2e;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e9ecef;
+    }
+    
+    /* Badge styles */
     .damage-badge {
-        background-color: #ef4444;
+        background-color: #e74c3c;
         color: white;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-weight: bold;
+        padding: 0.8rem 1.8rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-align: center;
+        border: none;
     }
+    
     .intact-badge {
-        background-color: #10b981;
+        background-color: #27ae60;
         color: white;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-weight: bold;
+        padding: 0.8rem 1.8rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-align: center;
+        border: none;
     }
+    
+    /* Button styles */
+    .stButton > button {
+        background-color: #1a1a2e;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: background-color 0.2s ease;
+    }
+    
+    .stButton > button:hover {
+        background-color: #2d2d44;
+    }
+    
+    /* File uploader styles */
+    .stFileUploader {
+        border: 2px dashed #ced4da;
+        border-radius: 8px;
+        padding: 2rem;
+        background: white;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Metric styles */
+    [data-testid="stMetricValue"] {
+        color: #1a1a2e;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+    
+    /* Footer styles */
     .footer {
         text-align: center;
         padding: 2rem;
         margin-top: 3rem;
-        background-color: #f3f4f6;
-        border-radius: 10px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        color: #1a1a2e;
+        border-top: 3px solid #e74c3c;
     }
+    
     .footer h3 {
-        color: #1e3a8a;
-        margin-bottom: 1rem;
+        color: #1a1a2e;
+        margin-bottom: 1.2rem;
+        font-size: 1.4rem;
+        font-weight: 600;
     }
+    
     .footer-links {
         display: flex;
         justify-content: center;
-        gap: 2rem;
+        gap: 1rem;
         flex-wrap: wrap;
+        margin-bottom: 1rem;
     }
+    
     .footer-link {
-        color: #4b5563;
+        color: #1a1a2e;
         text-decoration: none;
         padding: 0.5rem 1rem;
-        border-radius: 5px;
-        transition: background-color 0.3s;
+        border-radius: 4px;
+        background: #e9ecef;
+        transition: background-color 0.2s ease;
+        font-size: 0.9rem;
     }
+    
     .footer-link:hover {
-        background-color: #e5e7eb;
+        background: #dee2e6;
+        color: #1a1a2e;
     }
+    
     .team-info {
         margin-top: 1rem;
-        color: #6b7280;
-        font-size: 0.9rem;
+        color: #6c757d;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+    
+    /* Section headers */
+    h3 {
+        color: #1a1a2e;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+        font-size: 1.3rem;
+    }
+    
+    /* Info box */
+    .stInfo {
+        background-color: #e3f2fd;
+        border-left: 4px solid #1976d2;
+        border-radius: 4px;
+        padding: 1rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -116,8 +200,8 @@ def load_model():
 
 def main():
     # Header
-    st.markdown('<h1 class="main-header">🚗 Système de Détection de Dommages Véhicules</h1>', unsafe_allow_html=True)
-    st.markdown('<p class="sub-header">Classification par CNN avec localisation visuelle Grad-CAM</p>', unsafe_allow_html=True)
+    st.markdown('<h1 class="main-header">🚗 CarGuard Vision</h1>', unsafe_allow_html=True)
+    st.markdown('<p class="sub-header">Système de Détection et Classification des Dommages sur les Véhicules</p>', unsafe_allow_html=True)
     
     # Charger le modèle
     model = load_model()
@@ -273,16 +357,16 @@ def main():
     st.markdown("---")
     st.markdown("""
     <div class="footer">
-        <h3>🚗 Système de Détection de Dommages Véhicules</h3>
+        <h3>🚗 CarGuard Vision</h3>
         <div class="footer-links">
-            <a href="https://linkedin.com/in/marouane-krir" target="_blank" class="footer-link">👤 Marouane KRIR - LinkedIn</a>
-            <a href="https://github.com/Marouane-K" target="_blank" class="footer-link">💻 Marouane KRIR - GitHub</a>
-            <a href="https://linkedin.com/in/hamza-el-bahjaoui" target="_blank" class="footer-link">👤 Hamza EL BAHJAOUI - LinkedIn</a>
-            <a href="https://github.com/hamza-elbahjaoui" target="_blank" class="footer-link">💻 Hamza EL BAHJAOUI - GitHub</a>
+            <a href="https://linkedin.com/in/marouane-krir" target="_blank" class="footer-link">Marouane KRIR - LinkedIn</a>
+            <a href="https://github.com/Marouane-K" target="_blank" class="footer-link">Marouane KRIR - GitHub</a>
+            <a href="https://linkedin.com/in/hamza-el-bahjaoui" target="_blank" class="footer-link">Hamza EL BAHJAOUI - LinkedIn</a>
+            <a href="https://github.com/HamzaElbahjaoui" target="_blank" class="footer-link">Hamza EL BAHJAOUI - GitHub</a>
         </div>
         <div class="team-info">
-            <p>🎓 École Marocaine des Sciences de l'Ingénieur (EMSI) | 5 DDSI 2</p>
-            <p>📚 Module: Deep Learning | Année: 2024-2025</p>
+            <p>École Marocaine des Sciences de l'Ingénieur (EMSI) | 5 DDSI 2</p>
+            <p>Module: Deep Learning | Année: 2026-2027</p>
         </div>
     </div>
     """, unsafe_allow_html=True)

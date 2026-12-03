@@ -38,9 +38,7 @@ ENV/
 # TensorFlow/Keras
 *.h5
 *.hdf5
-# On garde les .keras pour le déploiement Streamlit Cloud
-# models/best_vehicle_damage_model.keras est NÉCESSAIRE pour le déploiement
-# Les autres modèles .keras peuvent être ignorés pour réduire la taille
+# On garde seulement le meilleur modèle pour le déploiement (trop volumineux sinon)
 models/cnn_simple.keras
 models/mobilenetv2.keras
 models/resnet50.keras
